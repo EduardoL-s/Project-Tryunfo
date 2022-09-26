@@ -12,7 +12,7 @@ class Form extends React.Component {
       cardImage,
       cardRare,
       cardTrunfo,
-      hasTrunfo,
+      // hasTrunfo,
       isSaveButtonDisabled,
       onInputChange,
       onSaveButtonClick,
@@ -21,6 +21,7 @@ class Form extends React.Component {
     return (
       <section>
         <input
+          name="cardName"
           data-testid="name-input"
           type="text"
           value={ cardName }
@@ -28,6 +29,7 @@ class Form extends React.Component {
         />
 
         <input
+          name="cardDescription"
           data-testid="description-input"
           type="textarea"
           value={ cardDescription }
@@ -35,6 +37,7 @@ class Form extends React.Component {
         />
 
         <input
+          name="cardAttr1"
           data-testid="attr1-input"
           type="number"
           value={ cardAttr1 }
@@ -42,6 +45,7 @@ class Form extends React.Component {
         />
 
         <input
+          name="cardAttr2"
           data-testid="attr2-input"
           type="number"
           value={ cardAttr2 }
@@ -49,6 +53,7 @@ class Form extends React.Component {
         />
 
         <input
+          name="cardAttr3"
           data-testid="attr3-input"
           type="number"
           value={ cardAttr3 }
@@ -56,6 +61,7 @@ class Form extends React.Component {
         />
 
         <input
+          name="cardImage"
           data-testid="image-input"
           type="text"
           value={ cardImage }
@@ -63,6 +69,7 @@ class Form extends React.Component {
         />
 
         <select
+          name="cardRare"
           data-testid="rare-input"
           value={ cardRare }
           onChange={ onInputChange }
@@ -73,6 +80,7 @@ class Form extends React.Component {
         </select>
 
         <input
+          name="cardTrunfo"
           data-testid="trunfo-input"
           type="checkbox"
           checked={ cardTrunfo }
@@ -101,7 +109,7 @@ Form.propTypes = {
   cardImage: PropTypes.string,
   cardRare: PropTypes.string,
   cardTrunfo: PropTypes.bool,
-  hasTrunfo: PropTypes.bool,
+  // hasTrunfo: PropTypes.bool,
   isSaveButtonDisabled: PropTypes.bool,
   onInputChange: PropTypes.func,
   onSaveButtonClick: PropTypes.func,
