@@ -12,12 +12,36 @@ class App extends React.Component {
     cardAttr3: '',
     cardRare: 'normal',
     cardTrunfo: false,
+    isSaveButtonDisabled: true,
   };
 
   onInputChange = (event) => {
     const { target } = event;
     const { name, value } = target;
-    this.setState({ [name]: value });
+    this.setState({ [name]: value }, () => {
+      const {
+        cardName,
+        cardDescription,
+        cardImage,
+        cardAttr1,
+        cardAttr2,
+        cardAttr3,
+      } = this.state;
+
+      const attrSomaMax = 210;
+      const attrMax = 90;
+      const attrMin = 0;
+
+      if (cardName !== '' && cardImage !== '' && cardDescription !== ''
+      && Number(cardAttr1) + Number(cardAttr2) + Number(cardAttr3) <= attrSomaMax
+      && cardAttr1 >= attrMin && cardAttr1 <= attrMax
+      && cardAttr2 >= attrMin && cardAttr2 <= attrMax
+      && cardAttr3 >= attrMin && cardAttr3 <= attrMax) {
+        this.setState({ isSaveButtonDisabled: false });
+      } else {
+        this.setState({ isSaveButtonDisabled: true });
+      }
+    });
   };
 
   render() {
@@ -30,6 +54,7 @@ class App extends React.Component {
       cardAttr3,
       cardRare,
       cardTrunfo,
+      isSaveButtonDisabled,
     } = this.state;
 
     return (
@@ -46,6 +71,7 @@ class App extends React.Component {
           cardRare={ cardRare }
           cardTrunfo={ cardTrunfo }
           onInputChange={ this.onInputChange }
+          isSaveButtonDisabled={ isSaveButtonDisabled }
         />
 
         <Card
