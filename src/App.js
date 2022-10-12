@@ -57,6 +57,7 @@ class App extends React.Component {
       cardAttr1,
       cardAttr2,
       cardAttr3,
+      cardRare,
       cardTrunfo,
     } = this.state;
 
@@ -67,6 +68,7 @@ class App extends React.Component {
       cardAttr1,
       cardAttr2,
       cardAttr3,
+      cardRare,
       cardTrunfo,
     };
 
@@ -117,9 +119,11 @@ class App extends React.Component {
         .filter((card) => card.cardName.toLowerCase().includes(filterName
           .toLowerCase()));
     }
-
     if (filterRare === 'todas') {
       return baralho;
+    }
+    if (filterRare) {
+      return baralho.filter((card) => card.cardRare === filterRare);
     }
   };
 
