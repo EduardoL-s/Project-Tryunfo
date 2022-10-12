@@ -135,7 +135,6 @@ class App extends React.Component {
       hasTrunfo,
       cardTrunfo,
       isSaveButtonDisabled,
-      baralho,
       filterName,
       filterRare,
       filterTrunfo,
