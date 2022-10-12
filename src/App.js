@@ -72,17 +72,18 @@ class App extends React.Component {
       cardTrunfo,
     };
 
-    this.setState((prev) => ({ baralho: [...prev.baralho, card],
-      cardName: '',
-      cardImage: '',
-      cardDescription: '',
-      cardAttr1: 0,
-      cardAttr2: 0,
-      cardAttr3: 0,
-      cardRare: 'normal',
-      cardTrunfo: false,
-      isSaveButtonDisabled: true,
-    }), () => {
+    this.setState((prev) => ({ baralho: [...prev.baralho, card] }), () => {
+      this.setState({
+        cardName: '',
+        cardImage: '',
+        cardDescription: '',
+        cardAttr1: 0,
+        cardAttr2: 0,
+        cardAttr3: 0,
+        cardRare: 'normal',
+        cardTrunfo: false,
+        isSaveButtonDisabled: true,
+      });
       const { baralho } = this.state;
 
       baralho.some((carta) => carta.cardTrunfo, this.setState({ hasTrunfo: true }));
