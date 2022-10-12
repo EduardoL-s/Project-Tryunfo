@@ -11,6 +11,7 @@ class App extends React.Component {
     cardAttr2: 0,
     cardAttr3: 0,
     cardRare: 'normal',
+    hasTrunfo: false,
     cardTrunfo: false,
     isSaveButtonDisabled: true,
     baralho: [],
@@ -65,6 +66,7 @@ class App extends React.Component {
       cardAttr3,
       cardTrunfo,
     };
+
     this.setState((prev) => ({ baralho: [...prev.baralho, card],
       cardName: '',
       cardImage: '',
@@ -75,7 +77,11 @@ class App extends React.Component {
       cardRare: 'normal',
       cardTrunfo: false,
       isSaveButtonDisabled: true,
-    }));
+    }), () => {
+      const { baralho } = this.state;
+
+      baralho.some((carta) => carta.cardTrunfo, this.setState({ hasTrunfo: true }));
+    });
   };
 
   render() {
@@ -87,6 +93,7 @@ class App extends React.Component {
       cardAttr2,
       cardAttr3,
       cardRare,
+      hasTrunfo,
       cardTrunfo,
       isSaveButtonDisabled,
 
@@ -104,6 +111,7 @@ class App extends React.Component {
           cardAttr2={ cardAttr2 }
           cardAttr3={ cardAttr3 }
           cardRare={ cardRare }
+          hasTrunfo={ hasTrunfo }
           cardTrunfo={ cardTrunfo }
           onInputChange={ this.onInputChange }
           isSaveButtonDisabled={ isSaveButtonDisabled }
