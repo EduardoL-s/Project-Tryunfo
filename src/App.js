@@ -96,7 +96,7 @@ class App extends React.Component {
       hasTrunfo,
       cardTrunfo,
       isSaveButtonDisabled,
-
+      baralho,
     } = this.state;
 
     return (
@@ -128,6 +128,22 @@ class App extends React.Component {
           cardRare={ cardRare }
           cardTrunfo={ cardTrunfo }
         />
+
+        <div className="baralho">
+          { baralho.map((item) => (
+            <Card
+              key={ item.cardName }
+              cardName={ item.cardName }
+              cardImage={ item.cardImage }
+              cardDescription={ item.cardDescription }
+              cardAttr1={ item.cardAttr1 }
+              cardAttr2={ item.cardAttr2 }
+              cardAttr3={ item.cardAttr3 }
+              cardRare={ item.cardRare }
+              cardTrunfo={ item.cardTrunfo }
+            />
+          )) }
+        </div>
       </div>
     );
   }
