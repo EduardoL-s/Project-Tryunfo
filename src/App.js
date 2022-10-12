@@ -106,6 +106,23 @@ class App extends React.Component {
     });
   };
 
+  filterDeck = () => {
+    const { baralho, filterName, filterRare, filterTrunfo } = this.state;
+
+    if (filterTrunfo) {
+      return baralho.filter((card) => card.cardTrunfo);
+    }
+    if (filterName) {
+      return baralho
+        .filter((card) => card.cardName.toLowerCase().includes(filterName
+          .toLowerCase()));
+    }
+
+    if (filterRare === 'todas') {
+      return baralho;
+    }
+  };
+
   render() {
     const {
       cardName,
@@ -124,9 +141,7 @@ class App extends React.Component {
       filterTrunfo,
     } = this.state;
 
-    const filterByName = baralho
-      .filter(({ cardName: name }) => name.toLowerCase().includes(filterName
-        .toLowerCase()));
+    const allDeckFilter = this.filterDeck();
 
     return (
       <div>
@@ -166,6 +181,7 @@ class App extends React.Component {
               name="filterName"
               data-testid="name-filter"
               type="text"
+              disabled={ filterTrunfo }
               value={ filterName }
               onChange={ this.onInputChange }
             />
@@ -176,13 +192,14 @@ class App extends React.Component {
             <select
               name="filterRare"
               data-testid="rare-filter"
+              disabled={ filterTrunfo }
               value={ filterRare }
               onChange={ this.onInputChange }
             >
-              <option>Todas</option>
-              <option>normal</option>
-              <option>raro</option>
-              <option>muito raro</option>
+              <option value="todas">todas</option>
+              <option value="normal">normal</option>
+              <option value="raro">raro</option>
+              <option value="muito raro">muito raro</option>
             </select>
           </label>
 
@@ -197,7 +214,7 @@ class App extends React.Component {
             />
           </label>
 
-          { filterByName.map((item) => (
+          { allDeckFilter.map((item) => (
             <div key={ item.cardName }>
               <Card
                 cardName={ item.cardName }
