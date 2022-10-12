@@ -15,6 +15,9 @@ class App extends React.Component {
     cardTrunfo: false,
     isSaveButtonDisabled: true,
     baralho: [],
+    filterName: '',
+    filterRare: 'todas',
+    filterTrunfo: false,
   };
 
   onInputChange = ({ target }) => {
@@ -84,6 +87,25 @@ class App extends React.Component {
     });
   };
 
+  removeButton = (remove) => {
+    const { baralho } = this.state;
+    const filterRemove = baralho.filter((carta) => carta.cardName !== remove.cardName);
+    this.setState({ baralho: filterRemove }, () => {
+      this.setState({
+        cardName: '',
+        cardImage: '',
+        cardDescription: '',
+        cardAttr1: 0,
+        cardAttr2: 0,
+        cardAttr3: 0,
+        cardRare: 'normal',
+        cardTrunfo: false,
+        isSaveButtonDisabled: true,
+      });
+      baralho.some((carta) => !(carta.cardTrunfo), this.setState({ hasTrunfo: false }));
+    });
+  };
+
   render() {
     const {
       cardName,
@@ -97,6 +119,9 @@ class App extends React.Component {
       cardTrunfo,
       isSaveButtonDisabled,
       baralho,
+      filterName,
+      filterRare,
+      filterTrunfo,
     } = this.state;
 
     return (
@@ -129,21 +154,67 @@ class App extends React.Component {
           cardTrunfo={ cardTrunfo }
         />
 
-        <div className="baralho">
-          { baralho.map((item) => (
-            <Card
-              key={ item.cardName }
-              cardName={ item.cardName }
-              cardImage={ item.cardImage }
-              cardDescription={ item.cardDescription }
-              cardAttr1={ item.cardAttr1 }
-              cardAttr2={ item.cardAttr2 }
-              cardAttr3={ item.cardAttr3 }
-              cardRare={ item.cardRare }
-              cardTrunfo={ item.cardTrunfo }
+        <section className="Deck">
+
+          <label htmlFor="filterName">
+            Filtrar por Nome:
+            <input
+              name="filterName"
+              data-testid="name-filter"
+              type="text"
+              value={ filterName }
+              onChange={ this.onInputChange }
             />
+          </label>
+
+          <label htmlFor="filterRare">
+            Filtrar por Raridade:
+            <select
+              name="filterRare"
+              data-testid="rare-filter"
+              value={ filterRare }
+              onChange={ this.onInputChange }
+            >
+              <option>Todas</option>
+              <option>normal</option>
+              <option>raro</option>
+              <option>muito raro</option>
+            </select>
+          </label>
+
+          <label htmlFor="filterTrunfo">
+            Super Trunfo:
+            <input
+              name="filterTrunfo"
+              data-testid="trunfo-filter"
+              type="checkbox"
+              checked={ filterTrunfo }
+              onChange={ this.onInputChange }
+            />
+          </label>
+
+          { baralho.map((item) => (
+            <div key={ item.cardName }>
+              <Card
+                cardName={ item.cardName }
+                cardImage={ item.cardImage }
+                cardDescription={ item.cardDescription }
+                cardAttr1={ item.cardAttr1 }
+                cardAttr2={ item.cardAttr2 }
+                cardAttr3={ item.cardAttr3 }
+                cardRare={ item.cardRare }
+                cardTrunfo={ item.cardTrunfo }
+              />
+              <button
+                data-testid="delete-button"
+                type="button"
+                onClick={ () => this.removeButton(item) }
+              >
+                Excluir
+              </button>
+            </div>
           )) }
-        </div>
+        </section>
       </div>
     );
   }
