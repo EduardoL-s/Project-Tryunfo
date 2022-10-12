@@ -7,17 +7,18 @@ class App extends React.Component {
     cardName: '',
     cardImage: '',
     cardDescription: '',
-    cardAttr1: '',
-    cardAttr2: '',
-    cardAttr3: '',
+    cardAttr1: 0,
+    cardAttr2: 0,
+    cardAttr3: 0,
     cardRare: 'normal',
     cardTrunfo: false,
     isSaveButtonDisabled: true,
+    baralho: [],
   };
 
-  onInputChange = (event) => {
-    const { target } = event;
-    const { name, value } = target;
+  onInputChange = ({ target }) => {
+    const { name } = target;
+    const value = target.type === 'checkbox' ? target.checked : target.value;
     this.setState({ [name]: value }, () => {
       const {
         cardName,
@@ -44,6 +45,39 @@ class App extends React.Component {
     });
   };
 
+  onSaveButtonClick = () => {
+    const {
+      cardName,
+      cardDescription,
+      cardImage,
+      cardAttr1,
+      cardAttr2,
+      cardAttr3,
+      cardTrunfo,
+    } = this.state;
+
+    const card = {
+      cardName,
+      cardDescription,
+      cardImage,
+      cardAttr1,
+      cardAttr2,
+      cardAttr3,
+      cardTrunfo,
+    };
+    this.setState((prev) => ({ baralho: [...prev.baralho, card],
+      cardName: '',
+      cardImage: '',
+      cardDescription: '',
+      cardAttr1: 0,
+      cardAttr2: 0,
+      cardAttr3: 0,
+      cardRare: 'normal',
+      cardTrunfo: false,
+      isSaveButtonDisabled: true,
+    }));
+  };
+
   render() {
     const {
       cardName,
@@ -55,6 +89,7 @@ class App extends React.Component {
       cardRare,
       cardTrunfo,
       isSaveButtonDisabled,
+
     } = this.state;
 
     return (
@@ -72,6 +107,7 @@ class App extends React.Component {
           cardTrunfo={ cardTrunfo }
           onInputChange={ this.onInputChange }
           isSaveButtonDisabled={ isSaveButtonDisabled }
+          onSaveButtonClick={ this.onSaveButtonClick }
         />
 
         <Card

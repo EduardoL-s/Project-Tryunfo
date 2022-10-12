@@ -20,72 +20,96 @@ class Form extends React.Component {
 
     return (
       <section>
-        <input
-          name="cardName"
-          data-testid="name-input"
-          type="text"
-          value={ cardName }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardName">
+          Nome:
+          <input
+            name="cardName"
+            data-testid="name-input"
+            type="text"
+            value={ cardName }
+            onChange={ onInputChange }
+          />
+        </label>
 
-        <input
-          name="cardDescription"
-          data-testid="description-input"
-          type="textarea"
-          value={ cardDescription }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardDescription">
+          Descrição:
+          <input
+            name="cardDescription"
+            data-testid="description-input"
+            type="textarea"
+            value={ cardDescription }
+            onChange={ onInputChange }
+          />
+        </label>
 
-        <input
-          name="cardAttr1"
-          data-testid="attr1-input"
-          type="number"
-          value={ cardAttr1 }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardAttr1">
+          Ataque:
+          <input
+            name="cardAttr1"
+            data-testid="attr1-input"
+            type="number"
+            value={ cardAttr1 }
+            onChange={ onInputChange }
+          />
+        </label>
 
-        <input
-          name="cardAttr2"
-          data-testid="attr2-input"
-          type="number"
-          value={ cardAttr2 }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardAttr2">
+          Defesa:
+          <input
+            name="cardAttr2"
+            data-testid="attr2-input"
+            type="number"
+            value={ cardAttr2 }
+            onChange={ onInputChange }
+          />
+        </label>
 
-        <input
-          name="cardAttr3"
-          data-testid="attr3-input"
-          type="number"
-          value={ cardAttr3 }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardAttr3">
+          Mana:
+          <input
+            name="cardAttr3"
+            data-testid="attr3-input"
+            type="number"
+            value={ cardAttr3 }
+            onChange={ onInputChange }
+          />
+        </label>
 
-        <input
-          name="cardImage"
-          data-testid="image-input"
-          type="text"
-          value={ cardImage }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardImage">
+          Imagem:
+          <input
+            name="cardImage"
+            data-testid="image-input"
+            type="text"
+            value={ cardImage }
+            onChange={ onInputChange }
+          />
+        </label>
 
-        <select
-          name="cardRare"
-          data-testid="rare-input"
-          value={ cardRare }
-          onChange={ onInputChange }
-        >
-          <option>normal</option>
-          <option>raro</option>
-          <option>muito raro</option>
-        </select>
+        <label htmlFor="cardRare">
+          Raridade:
+          <select
+            name="cardRare"
+            data-testid="rare-input"
+            value={ cardRare }
+            onChange={ onInputChange }
+          >
+            <option>normal</option>
+            <option>raro</option>
+            <option>muito raro</option>
+          </select>
+        </label>
 
-        <input
-          name="cardTrunfo"
-          data-testid="trunfo-input"
-          type="checkbox"
-          checked={ cardTrunfo }
-          onChange={ onInputChange }
-        />
+        <label htmlFor="cardTrunfo">
+          Campeão:
+          <input
+            name="cardTrunfo"
+            data-testid="trunfo-input"
+            type="checkbox"
+            checked={ cardTrunfo }
+            onChange={ onInputChange }
+          />
+        </label>
 
         <button
           data-testid="save-button"
