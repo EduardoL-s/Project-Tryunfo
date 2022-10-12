@@ -124,6 +124,10 @@ class App extends React.Component {
       filterTrunfo,
     } = this.state;
 
+    const filterByName = baralho
+      .filter(({ cardName: name }) => name.toLowerCase().includes(filterName
+        .toLowerCase()));
+
     return (
       <div>
         <h1>Tryunfo</h1>
@@ -193,7 +197,7 @@ class App extends React.Component {
             />
           </label>
 
-          { baralho.map((item) => (
+          { filterByName.map((item) => (
             <div key={ item.cardName }>
               <Card
                 cardName={ item.cardName }
